@@ -1,0 +1,20 @@
+{
+  "name": "papan-pengumuman-kampus",
+  "version": "1.0.0",
+  "description": "Aplikasi Web Papan Pengumuman Kampus",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "2.4.3",
+    "dotenv": "16.4.7",
+    "ejs": "3.1.10",
+    "express": "5.1.0",
+    "express-session": "1.18.1",
+    "express-validator": "7.2.1",
+    "helmet": "8.0.0",
+    "mysql2": "3.12.0"
+  }
+}
+

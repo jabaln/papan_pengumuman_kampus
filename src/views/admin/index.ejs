@@ -1,0 +1,161 @@
+<%- include('../partials/header') %>
+
+  <div
+    class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-2 mb-4">
+    <div>
+      <h1 class="h4 fw-bold text-dark mb-1">Kelola Pengumuman</h1>
+      <p class="text-secondary small mb-0">Daftar seluruh pengumuman aktif maupun yang telah kedaluwarsa.</p>
+    </div>
+    <div>
+      <a href="/admin/pengumuman/baru" class="btn btn-kampus-primary">
+        <i class="bi bi-plus-circle me-1"></i>Tambah Pengumuman
+      </a>
+    </div>
+  </div>
+
+  <div class="card border bg-white shadow-none mb-4">
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-light text-secondary small">
+            <tr>
+              <th scope="col" style="width: 5%;">#</th>
+              <th scope="col" style="width: 35%;">Judul Pengumuman</th>
+              <th scope="col" style="width: 15%;">Kategori</th>
+              <th scope="col" style="width: 15%;">Status Sematan</th>
+              <th scope="col" style="width: 15%;">Masa Berlaku</th>
+              <th scope="col" style="width: 15%;" class="text-end">Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% if (pengumumanList.length> 0) { %>
+              <% pengumumanList.forEach((item, index)=> { %>
+                <tr>
+                  <td class="text-muted small">
+                    <%= index + 1 %>
+                  </td>
+                  <td>
+                    <a href="/pengumuman/<%= item.id %>" class="fw-semibold text-dark text-decoration-none">
+                      <%= item.judul %>
+                    </a>
+                    <div class="text-muted small">
+                      <i class="bi bi-person me-1"></i>
+                      <%= item.penulis_nama %> &bull;
+                        <%= new Date(item.created_at).toLocaleDateString('id-ID', { day: 'numeric' , month: 'short' ,
+                          year: 'numeric' }) %>
+                    </div>
+                  </td>
+                  <td>
+                    <span class="badge badge-kategori badge-kategori-<%= item.kategori_id %>" data-kategori-warna="<%= item.kategori_warna %>">
+                      <%= item.kategori_nama %>
+                    </span>
+                  </td>
+                  <td>
+                    <span id="badge-pin-<%= item.id %>"
+                      class="badge <%= item.disematkan ? 'bg-primary' : 'bg-light text-muted border' %>">
+                      <% if (item.disematkan) { %>
+                        <i class="bi bi-pin-fill me-1"></i>Disematkan
+                        <% } else { %>
+                          Biasa
+                          <% } %>
+                    </span>
+                  </td>
+                  <td>
+                    <% if (item.sudah_kedaluwarsa) { %>
+                      <span class="badge bg-danger-subtle text-danger border border-danger-subtle mb-1">
+                        <i class="bi bi-exclamation-circle me-1"></i>Kedaluwarsa
+                      </span>
+                      <div class="text-muted small">
+                        Lewat: <%= new Date(item.tanggal_berakhir).toLocaleDateString('id-ID', { day: 'numeric' ,
+                          month: 'short' , year: 'numeric' }) %>
+                      </div>
+                      <% } else if (item.tanggal_berakhir) { %>
+                        <span class="text-success small fw-semibold">
+                          <i class="bi bi-check-circle me-1"></i>Aktif
+                        </span>
+                        <div class="text-muted small">
+                          Sampai <%= new Date(item.tanggal_berakhir).toLocaleDateString('id-ID', { day: 'numeric' ,
+                            month: 'short' , year: 'numeric' }) %>
+                        </div>
+                        <% } else { %>
+                          <span class="text-muted small">
+                            <i class="bi bi-infinity me-1"></i>Tanpa batas
+                          </span>
+                          <% } %>
+                  </td>
+                  <td class="text-end">
+                    <div class="btn-group btn-group-sm" role="group" aria-label="Aksi Pengumuman">
+                      <!-- Tombol AJAX Toggle Sematan -->
+                      <button type="button"
+                        class="btn <%= item.disematkan ? 'btn-warning' : 'btn-outline-secondary' %> btn-toggle-pin"
+                        data-id="<%= item.id %>" data-pinned="<%= item.disematkan ? '1' : '0' %>"
+                        title="<%= item.disematkan ? 'Lepas Sematan' : 'Sematkan' %>"
+                        aria-label="<%= item.disematkan ? 'Lepas Sematan' : 'Sematkan' %>">
+                        <i class="bi <%= item.disematkan ? 'bi-pin-fill' : 'bi-pin' %>"></i>
+                        <span class="d-none d-lg-inline ms-1 btn-pin-text">
+                          <%= item.disematkan ? 'Lepas' : 'Sematkan' %>
+                        </span>
+                      </button>
+
+                      <!-- Tombol Ubah -->
+                      <a href="/admin/pengumuman/<%= item.id %>/ubah" class="btn btn-outline-primary"
+                        title="Ubah Pengumuman" aria-label="Ubah Pengumuman <%= item.judul %>">
+                        <i class="bi bi-pencil-square"></i>
+                        <span class="d-none d-lg-inline ms-1">Ubah</span>
+                      </a>
+
+                      <!-- Tombol Hapus (Membuka Modal) -->
+                      <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal"
+                        data-bs-target="#modalKonfirmasiHapus" data-id="<%= item.id %>" data-judul="<%= item.judul %>"
+                        title="Hapus Pengumuman" aria-label="Hapus Pengumuman <%= item.judul %>">
+                        <i class="bi bi-trash"></i>
+                        <span class="d-none d-lg-inline ms-1">Hapus</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <% }) %>
+                  <% } else { %>
+                    <tr>
+                      <td colspan="6" class="text-center py-4 text-muted">
+                        Belum ada pengumuman yang tersimpan. Silakan klik tombol <strong>Tambah Pengumuman</strong>.
+                      </td>
+                    </tr>
+                    <% } %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Konfirmasi Hapus Bootstrap -->
+  <div class="modal fade" id="modalKonfirmasiHapus" tabindex="-1" aria-labelledby="modalKonfirmasiHapusLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border">
+        <div class="modal-header border-bottom">
+          <h2 class="modal-title h5 text-danger d-flex align-items-center gap-2" id="modalKonfirmasiHapusLabel">
+            <i class="bi bi-exclamation-triangle-fill"></i> Konfirmasi Penghapusan
+          </h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body py-4">
+          <p class="mb-2 text-dark">Apakah Anda yakin ingin menghapus pengumuman berikut?</p>
+          <p class="fw-bold text-dark bg-light p-2 rounded border" id="hapus-judul-pengumuman"></p>
+          <p class="text-muted small mb-0">Tindakan ini permanen dan data pengumuman tidak dapat dikembalikan.</p>
+        </div>
+        <div class="modal-footer border-top bg-light">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Batal</button>
+          <form id="form-hapus-pengumuman" method="POST" action="">
+            <input type="hidden" name="_csrf"
+              value="<%= typeof csrfToken !== 'undefined' ? csrfToken : (typeof locals !== 'undefined' && locals.csrfToken ? locals.csrfToken : '') %>">
+            <button type="submit" class="btn btn-danger btn-sm">
+              <i class="bi bi-trash me-1"></i>Ya, Hapus Sekarang
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <%- include('../partials/footer') %>

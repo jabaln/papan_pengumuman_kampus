@@ -1,0 +1,66 @@
+<%- include('partials/header') %>
+
+<div class="row justify-content-center">
+  <div class="col-12 col-lg-9">
+    <div class="mb-3 d-flex align-items-center gap-2">
+      <a href="/" class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-arrow-left me-1"></i>Kembali ke Beranda
+      </a>
+      <% if (typeof user !== 'undefined' && user) { %>
+        <a href="/admin/pengumuman/<%= pengumuman.id %>/ubah" class="btn btn-outline-primary btn-sm">
+          <i class="bi bi-pencil-square me-1"></i>Ubah Pengumuman
+        </a>
+      <% } %>
+    </div>
+
+    <article class="card p-4 p-md-5 border bg-white mb-4">
+      <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+        <span class="badge badge-kategori badge-kategori-<%= pengumuman.kategori_id %>" data-kategori-warna="<%= pengumuman.kategori_warna %>">
+          <%= pengumuman.kategori_nama %>
+        </span>
+
+        <% if (pengumuman.disematkan) { %>
+          <span class="badge bg-light text-primary border">
+            <i class="bi bi-pin-fill me-1"></i>Disematkan
+          </span>
+        <% } %>
+
+        <% if (pengumuman.sudah_kedaluwarsa) { %>
+          <span class="badge bg-danger-subtle text-danger border border-danger-subtle">
+            <i class="bi bi-exclamation-circle me-1"></i>Kedaluwarsa
+          </span>
+        <% } %>
+      </div>
+
+      <h1 class="h3 fw-bold text-dark mb-3">
+        <%= pengumuman.judul %>
+      </h1>
+
+      <div class="d-flex flex-wrap align-items-center text-muted small border-bottom pb-3 mb-4 gap-3">
+        <div>
+          <i class="bi bi-person-fill me-1"></i>Penulis: <strong><%= pengumuman.penulis_nama %></strong>
+        </div>
+        <div>
+          <i class="bi bi-calendar-event me-1"></i>Diterbitkan: 
+          <%= new Date(pengumuman.created_at).toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) %>
+        </div>
+        <% if (pengumuman.tanggal_berakhir) { %>
+          <div class="text-secondary">
+            <i class="bi bi-hourglass-split me-1"></i>Batas Berlaku: 
+            <%= new Date(pengumuman.tanggal_berakhir).toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) %>
+          </div>
+        <% } %>
+      </div>
+
+      <div class="pengumuman-konten text-secondary">
+        <% (pengumuman.isi || '').split(/\r?\n/).forEach(function(paragraf) { %>
+          <% if (paragraf.trim()) { %>
+            <p class="mb-3"><%= paragraf %></p>
+          <% } %>
+        <% }); %>
+      </div>
+    </article>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

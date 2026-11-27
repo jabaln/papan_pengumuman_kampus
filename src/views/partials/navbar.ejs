@@ -1,0 +1,46 @@
+<%
+  const activePath = typeof currentPath !== 'undefined' ? currentPath : '';
+  const currentUser = typeof user !== 'undefined' ? user : (typeof locals !== 'undefined' && locals.user ? locals.user : null);
+  const tokenCsrf = typeof csrfToken !== 'undefined' ? csrfToken : (typeof locals !== 'undefined' && locals.csrfToken ? locals.csrfToken : '');
+%>
+<nav class="navbar navbar-expand-lg navbar-dark navbar-kampus">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="/">
+      <i class="bi bi-megaphone-fill"></i>
+      <span>Papan Pengumuman Kampus</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Buka navigasi">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center gap-lg-2">
+        <li class="nav-item">
+          <a class="nav-link <%= activePath === '/' ? 'active' : '' %>" href="/">
+            <i class="bi bi-house-door me-1"></i>Beranda
+          </a>
+        </li>
+        <% if (currentUser) { %>
+          <li class="nav-item">
+            <a class="nav-link <%= activePath.startsWith('/admin') ? 'active' : '' %>" href="/admin">
+              <i class="bi bi-gear me-1"></i>Kelola Pengumuman
+            </a>
+          </li>
+          <li class="nav-item ms-lg-2">
+            <form action="/logout" method="POST" class="d-inline">
+              <input type="hidden" name="_csrf" value="<%= tokenCsrf %>">
+              <button type="submit" class="btn btn-outline-light btn-sm">
+                <i class="bi bi-box-arrow-right me-1"></i>Keluar (<%= currentUser.username %>)
+              </button>
+            </form>
+          </li>
+        <% } else { %>
+          <li class="nav-item ms-lg-2">
+            <a class="btn btn-outline-light btn-sm <%= activePath === '/login' ? 'active' : '' %>" href="/login">
+              <i class="bi bi-box-arrow-in-right me-1"></i>Masuk
+            </a>
+          </li>
+        <% } %>
+      </ul>
+    </div>
+  </div>
+</nav>

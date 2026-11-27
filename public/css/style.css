@@ -1,0 +1,145 @@
+/**
+ * public/css/style.css
+ * Tema resmi kampus: sederhana, bersih, terstruktur, tanpa animasi berlebihan.
+ */
+
+:root {
+  --kampus-primary: #1f3a5f;
+  --kampus-primary-hover: #162a45;
+  --kampus-bg: #f8f9fa;
+  --kampus-text: #212529;
+  --kampus-muted: #6c757d;
+  --kampus-border: #dee2e6;
+  --kampus-card-pinned: #1f3a5f;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: var(--kampus-bg);
+  color: var(--kampus-text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+/* Navbar */
+.navbar-kampus {
+  background-color: var(--kampus-primary);
+  border-bottom: 2px solid #152740;
+}
+
+.navbar-kampus .navbar-brand {
+  font-weight: 600;
+  font-size: 1.15rem;
+  color: #ffffff;
+  letter-spacing: -0.2px;
+}
+
+.navbar-kampus .nav-link {
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: color 0.15s ease-in-out;
+}
+
+.navbar-kampus .nav-link:hover,
+.navbar-kampus .nav-link:focus,
+.navbar-kampus .nav-link.active {
+  color: #ffffff;
+}
+
+/* Kartu Pengumuman */
+.card-pengumuman {
+  background-color: #ffffff;
+  border: 1px solid var(--kampus-border);
+  border-radius: 4px;
+  transition: border-color 0.15s ease-in-out;
+}
+
+.card-pengumuman:hover {
+  border-color: #adb5bd;
+}
+
+.card-pengumuman.disematkan {
+  border-left: 4px solid var(--kampus-card-pinned);
+  background-color: #ffffff;
+}
+
+.card-pengumuman .card-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--kampus-primary);
+  margin-bottom: 0.5rem;
+}
+
+.card-pengumuman .card-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.card-pengumuman .card-title a:hover {
+  text-decoration: underline;
+}
+
+/* Badge Kategori */
+.badge-kategori {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.3em 0.65em;
+  border-radius: 3px;
+  color: #ffffff;
+  background-color: var(--kampus-muted);
+}
+
+.badge-kategori-1 { background-color: #0d6efd; } /* Akademik */
+.badge-kategori-2 { background-color: #198754; } /* Beasiswa */
+.badge-kategori-3 { background-color: #fd7e14; } /* Kegiatan */
+.badge-kategori-4 { background-color: #6f42c1; } /* Fasilitas */
+.badge-kategori-5 { background-color: #6c757d; } /* Umum */
+
+/* Konten Teks Pengumuman */
+.pengumuman-konten {
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+/* Tombol Utama */
+.btn-kampus-primary {
+  background-color: var(--kampus-primary);
+  border-color: var(--kampus-primary);
+  color: #ffffff;
+}
+
+.btn-kampus-primary:hover,
+.btn-kampus-primary:focus {
+  background-color: var(--kampus-primary-hover);
+  border-color: var(--kampus-primary-hover);
+  color: #ffffff;
+}
+
+/* Form Search & Filter */
+.search-filter-box {
+  background-color: #ffffff;
+  border: 1px solid var(--kampus-border);
+  border-radius: 4px;
+  padding: 1rem;
+}
+
+/* Footer */
+footer {
+  background-color: #ffffff;
+  border-top: 1px solid var(--kampus-border);
+  font-size: 0.85rem;
+  color: var(--kampus-muted);
+}
+
+/* Fokus Aksesibilitas */
+a:focus, button:focus, input:focus, select:focus, textarea:focus {
+  outline: 2px solid var(--kampus-primary);
+  outline-offset: 1px;
+}
+

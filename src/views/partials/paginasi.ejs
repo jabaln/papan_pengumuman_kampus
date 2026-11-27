@@ -1,0 +1,37 @@
+<% if (totalPages > 1) { %>
+  <nav aria-label="Navigasi halaman pengumuman" class="mt-4">
+    <ul class="pagination justify-content-center">
+      <% 
+        function buildUrl(targetPage) {
+          const params = new URLSearchParams();
+          if (q) params.set('q', q);
+          if (kategoriId) params.set('kategori', kategoriId);
+          params.set('page', targetPage);
+          return '?' + params.toString();
+        }
+      %>
+
+      <!-- Tombol Sebelumnya -->
+      <li class="page-item <%= page <= 1 ? 'disabled' : '' %>">
+        <a class="page-link" href="<%= page > 1 ? buildUrl(page - 1) : '#' %>" aria-label="Halaman Sebelumnya">
+          <span aria-hidden="true">&laquo; Sebelumnya</span>
+        </a>
+      </li>
+
+      <!-- Daftar Nomor Halaman -->
+      <% for (let p = 1; p <= totalPages; p++) { %>
+        <li class="page-item <%= p === page ? 'active' : '' %>" <%= p === page ? 'aria-current="page"' : '' %>>
+          <a class="page-link" href="<%= buildUrl(p) %>"><%= p %></a>
+        </li>
+      <% } %>
+
+      <!-- Tombol Selanjutnya -->
+      <li class="page-item <%= page >= totalPages ? 'disabled' : '' %>">
+        <a class="page-link" href="<%= page < totalPages ? buildUrl(page + 1) : '#' %>" aria-label="Halaman Selanjutnya">
+          <span aria-hidden="true">Selanjutnya &raquo;</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+<% } %>
+

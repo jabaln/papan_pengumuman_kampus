@@ -1,0 +1,165 @@
+<%- include('../partials/header') %>
+
+<div class="row justify-content-center">
+  <div class="col-12 col-lg-8">
+    <div class="mb-3">
+      <a href="/admin" class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-arrow-left me-1"></i>Kembali ke Kelola Pengumuman
+      </a>
+    </div>
+
+    <div class="card p-4 p-md-5 border bg-white shadow-none mb-5">
+      <h1 class="h4 fw-bold text-dark mb-1">
+        <%= isEdit ? 'Ubah Pengumuman' : 'Tambah Pengumuman Baru' %>
+      </h1>
+      <p class="text-secondary small mb-4">
+        Lengkapi formulir di bawah ini dengan informasi pengumuman yang jelas dan akurat.
+      </p>
+
+      <form
+        action="<%= isEdit ? '/admin/pengumuman/' + pengumumanId + '/ubah' : '/admin/pengumuman' %>"
+        method="POST"
+        novalidate
+      >
+        <input type="hidden" name="_csrf" value="<%= typeof csrfToken !== 'undefined' ? csrfToken : (typeof locals !== 'undefined' && locals.csrfToken ? locals.csrfToken : '') %>">
+
+        <!-- Judul Pengumuman -->
+        <div class="mb-3">
+          <div class="d-flex justify-content-between align-items-center">
+            <label for="judul" class="form-label fw-semibold small">
+              Judul Pengumuman <span class="text-danger">*</span>
+            </label>
+            <span id="judul-counter" class="text-muted small">0/150 karakter</span>
+          </div>
+          <input
+            type="text"
+            class="form-control <%= errors && errors.judul ? 'is-invalid' : '' %>"
+            id="judul"
+            name="judul"
+            value="<%= formData && formData.judul ? formData.judul : '' %>"
+            minlength="5"
+            maxlength="150"
+            required
+            placeholder="Contoh: Jadwal Ujian Tengah Semester Ganjil"
+            aria-describedby="judulFeedback"
+          >
+          <% if (errors && errors.judul) { %>
+            <div id="judulFeedback" class="invalid-feedback">
+              <%= errors.judul %>
+            </div>
+          <% } %>
+          <div class="form-text text-muted small">Panjang judul antara 5 hingga 150 karakter.</div>
+        </div>
+
+        <div class="row g-3 mb-3">
+          <!-- Kategori -->
+          <div class="col-12 col-md-6">
+            <label for="kategori_id" class="form-label fw-semibold small">
+              Kategori <span class="text-danger">*</span>
+            </label>
+            <select
+              class="form-select <%= errors && errors.kategori_id ? 'is-invalid' : '' %>"
+              id="kategori_id"
+              name="kategori_id"
+              required
+              aria-describedby="kategoriFeedback"
+            >
+              <option value="">-- Pilih Kategori --</option>
+              <% kategoriList.forEach((kat) => { %>
+                <option
+                  value="<%= kat.id %>"
+                  <%= (formData && String(formData.kategori_id) === String(kat.id)) ? 'selected' : '' %>
+                >
+                  <%= kat.nama %>
+                </option>
+              <% }) %>
+            </select>
+            <% if (errors && errors.kategori_id) { %>
+              <div id="kategoriFeedback" class="invalid-feedback">
+                <%= errors.kategori_id %>
+              </div>
+            <% } %>
+          </div>
+
+          <!-- Tanggal Berakhir -->
+          <div class="col-12 col-md-6">
+            <label for="tanggal_berakhir" class="form-label fw-semibold small">
+              Tanggal Berakhir (Opsional)
+            </label>
+            <% 
+              const todayStr = new Date().toISOString().split('T')[0];
+            %>
+            <input
+              type="date"
+              class="form-control <%= errors && errors.tanggal_berakhir ? 'is-invalid' : '' %>"
+              id="tanggal_berakhir"
+              name="tanggal_berakhir"
+              min="<%= todayStr %>"
+              value="<%= formData && formData.tanggal_berakhir ? formData.tanggal_berakhir : '' %>"
+              aria-describedby="tanggalFeedback"
+            >
+            <% if (errors && errors.tanggal_berakhir) { %>
+              <div id="tanggalFeedback" class="invalid-feedback">
+                <%= errors.tanggal_berakhir %>
+              </div>
+            <% } %>
+            <div class="form-text text-muted small">Biarkan kosong bila berlaku selamanya.</div>
+          </div>
+        </div>
+
+        <!-- Sematkan Pengumuman -->
+        <div class="mb-3 form-check">
+          <input
+            type="checkbox"
+            class="form-check-input"
+            id="disematkan"
+            name="disematkan"
+            value="1"
+            <%= formData && formData.disematkan ? 'checked' : '' %>
+          >
+          <label class="form-check-label fw-semibold small" for="disematkan">
+            Sematkan pengumuman ini di posisi teratas
+          </label>
+          <div class="form-text text-muted small">
+            Pengumuman yang disematkan akan selalu tampil di baris paling awal pada beranda.
+          </div>
+        </div>
+
+        <!-- Isi Pengumuman -->
+        <div class="mb-4">
+          <label for="isi" class="form-label fw-semibold small">
+            Isi Pengumuman <span class="text-danger">*</span>
+          </label>
+          <textarea
+            class="form-control <%= errors && errors.isi ? 'is-invalid' : '' %>"
+            id="isi"
+            name="isi"
+            rows="7"
+            minlength="10"
+            required
+            placeholder="Tuliskan isi pengumuman secara lengkap di sini..."
+            aria-describedby="isiFeedback"
+          ><%= formData && formData.isi ? formData.isi : '' %></textarea>
+          <% if (errors && errors.isi) { %>
+            <div id="isiFeedback" class="invalid-feedback">
+              <%= errors.isi %>
+            </div>
+          <% } %>
+          <div class="form-text text-muted small">Minimal terdiri dari 10 karakter.</div>
+        </div>
+
+        <!-- Tombol Aksi -->
+        <div class="d-flex justify-content-end gap-2 pt-3 border-top">
+          <a href="/admin" class="btn btn-outline-secondary">Batal</a>
+          <button type="submit" class="btn btn-kampus-primary">
+            <i class="bi bi-check2-circle me-1"></i>
+            <%= isEdit ? 'Simpan Perubahan' : 'Terbitkan Pengumuman' %>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>
+
