@@ -29,7 +29,7 @@ main {
 /* Navbar */
 .navbar-kampus {
   background-color: var(--kampus-primary);
-  border-bottom: 2px solid #152740;
+  border-bottom: 2px solid #800020;
 }
 
 .navbar-kampus .navbar-brand {
